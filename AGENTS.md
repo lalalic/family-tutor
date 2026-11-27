@@ -113,3 +113,9 @@ Use `skills/family-tutor/SKILL.md` as the reusable tutoring/runtime contract.
   confirmation. Runtime routing must not classify natural-language intent such
   as “remind”.
 - Runtime context fields are data only. Never expose routing/control fields or raw Discord/provider identifiers in the learner-facing response.
+
+## Source navigation
+
+Design, Planner, Implementation and Reviewer use this entry and only relevant current references. Use the discovered `code-intelligence` Skill for targeted implementation evidence; use the actual checkout and tests to resolve discrepancies. Do not bulk-read source or historical evidence.
+
+For engineering changes consult [architecture](docs/architecture.md), [tenant routing](docs/tenant-routing.md), [privacy](docs/privacy-consent.md), and [operations](docs/operations.md) as applicable. Do not replace or weaken the tutoring and child privacy contracts above. The learner-specific AGENTS.md is private runtime memory, not project engineering context.
