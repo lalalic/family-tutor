@@ -176,6 +176,8 @@ export class BrowserWorkspaceTutorClient {
       if(sessionId) args.push('--session-id',sessionId);
       const wrapper=parseJSONLine((await this.run(this.cli,args,{timeoutMs:360000})).stdout,`browser-workspace platform ${action}`);
       if(!wrapper?.result?.ok) throw new Error(wrapper?.result?.error||wrapper?.result?.stderr||`ChatGPT ${action} failed`);
+      // Durable async new-turn returns the receipt directly, without an exec stdout envelope.
+      if(action==='new-turn' && wrapper.session_mode==='durable_queue') return wrapper.result;
       return parseJSONLine(wrapper.result.stdout,`ChatGPT ${action}`);
     }finally{
       await fsp.rm(tempDir,{recursive:true,force:true}).catch(()=>{});
