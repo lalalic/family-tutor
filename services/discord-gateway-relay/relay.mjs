@@ -4,7 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 
 const DISCORD_API='https://discord.com/api/v10';
-const NEOY_URL=process.env.NEOY_MCP_URL||'https://neoy.qili2.com/mcp';
+const NEOY_URL=process.env.NEOY_MCP_URL||'https://neo.qili2.com/mcp';
 const TOOL='mcp.family-tutor.ingest_discord_message';
 const INTENTS=(1<<0)|(1<<9)|(1<<15);
 
