@@ -25,3 +25,13 @@ test("decodes Discord snowflake timestamps", () => {
   const snowflake=((BigInt(now-1420070400000)<<22n)).toString();
   assert.ok(Math.abs(discordSnowflakeTimestamp(snowflake)-now)<2);
 });
+
+
+test("Discord Worker and local relay use the canonical authenticated Neo MCP host",async()=>{
+  const fs=await import('node:fs/promises');
+  const wrangler=await fs.readFile(new URL('../wrangler.toml',import.meta.url),'utf8');
+  const relay=await fs.readFile(new URL('../../../services/discord-gateway-relay/relay.mjs',import.meta.url),'utf8');
+  assert.match(wrangler,/NEOY_MCP_URL\s*=\s*"https:\/\/my\.neo\.qili2\.com\/mcp"/);
+  assert.match(relay,/NEOY_MCP_URL\|\|'https:\/\/my\.neo\.qili2\.com\/mcp'/);
+  assert.doesNotMatch(wrangler+relay,/https:\/\/neo\.qili2\.com\/mcp/);
+});
